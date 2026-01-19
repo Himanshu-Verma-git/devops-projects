@@ -1,0 +1,22 @@
+name: Content Sync
+
+on:
+  push:
+#    paths:
+#      - content/**
+#      - frontend/src/**
+#      - backend/**/*.js
+#      - backend/**/*.ts
+    paths-ignore:
+      - docker-compose.yml
+      - backend/Dockerfile
+      - frontend/Dockerfile
+
+jobs:
+  sync-contents:
+    runs-on: self-hosted
+    
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        
